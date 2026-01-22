@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Trading Demo</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .color-btn {
+      padding: 20px;
+      margin: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    #result {
+      font-size: 25px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Color Trading (Demo)</h2>
+<p>एक रंग चुनो</p>
+
+<button class="color-btn" onclick="pickColor('Red')" style="background:red;color:white;">Red</button>
+<button class="color-btn" onclick="pickColor('Green')" style="background:green;color:white;">Green</button>
+<button class="color-btn" onclick="pickColor('Violet')" style="background:purple;color:white;">Violet</button>
+
+<div id="result"></div>
+
+<script>
+function pickColor(userColor) {
+  const colors = ['Red', 'Green', 'Violet'];
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+  if (userColor === randomColor) {
+    document.getElementById("result").innerHTML =
+      "Result: " + randomColor + "<br>🎉 You Win (Demo)";
+  } else {
+    document.getElementById("result").innerHTML =
+      "Result: " + randomColor + "<br>❌ You Lose (Demo)";
+  }
+}
+</script>
+
+</body>
+</html>
